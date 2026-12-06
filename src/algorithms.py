@@ -141,7 +141,7 @@ def improve_two_swap(
     deadline: float,
     meter=None,
 ) -> list[int]:
-    """Local Search: zevendeso 1 transfer me 2 me peshe totale me te madhe.
+    """Local Search: zevendeso 1 transfer me 1 ose 2 me peshe totale me te madhe.
 
     Dy transferet e rinj duhet te jene ne konflikt VETEM me transferin
     qe hiqet, dhe jo me njeri-tjetrin. Keshtu zgjidhja mbetet e vlefshme.
@@ -179,11 +179,17 @@ def improve_two_swap(
         for old_idx, candidate_ids in candidates.items():
             if time.perf_counter() >= deadline:
                 break
+            candidate_ids.sort(key=lambda i: transfers[i].weight, reverse=True)
+            old_weight = transfers[old_idx].weight
+            best_candidate = candidate_ids[0]
+            if transfers[best_candidate].weight > old_weight + epsilon:
+                if meter is not None:
+                    meter.count()
+                replacement = (old_idx, best_candidate, None)
+                break
             if len(candidate_ids) < 2:
                 continue
-            candidate_ids.sort(key=lambda i: transfers[i].weight, reverse=True)
             shortlist = candidate_ids[:limit_per_transfer]
-            old_weight = transfers[old_idx].weight
             for pos, a_idx in enumerate(shortlist):
                 a = transfers[a_idx]
                 # Lista eshte e renditur: me tutje peshat jane me te vogla.
@@ -211,7 +217,8 @@ def improve_two_swap(
         old_idx, a_idx, b_idx = replacement
         chosen.remove(old_idx)
         chosen.add(a_idx)
-        chosen.add(b_idx)
+        if b_idx is not None:
+            chosen.add(b_idx)
 
     # Pas zevendesimeve, ploteso me transfere pozitive pa konflikt.
     # Kjo e ben rezultatin te pakten aq te mire sa para ketij hapi.
