@@ -16,7 +16,11 @@ class Transfer:
 
 
 def load_transfers(file_path: str | Path) -> list[Transfer]:
-    """Lexon rreshta ne formatin: E L D pesha."""
+    """Lexon rreshta ne formatin: E L D pesha.
+
+    Kompleksiteti kohor: O(n).
+    Kompleksiteti hapesinor: O(n).
+    """
     transfers = []
     with open(file_path, encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
@@ -40,9 +44,12 @@ def load_transfers(file_path: str | Path) -> list[Transfer]:
 
     return transfers
 
-
 def is_valid(transfers: list[Transfer], selected_indices: list[int]) -> bool:
-    """True kur asnje orbite E/L ose destinacion D nuk perseritet."""
+    """True kur asnje orbite E/L ose destinacion D nuk perseritet.
+
+    Kompleksiteti kohor: O(k).
+    Kompleksiteti hapesinor: O(k).
+    """
     used_earth = set()
     used_moon = set()
     used_destinations = set()
@@ -65,7 +72,11 @@ def is_valid(transfers: list[Transfer], selected_indices: list[int]) -> bool:
 
 
 def total_weight(transfers: list[Transfer], selected_indices: list[int]) -> float:
-    """Shuma e peshave; nese zgjidhja ka konflikt, rezultati eshte 0."""
+    """Shuma e peshave; nese zgjidhja ka konflikt, rezultati eshte 0.
+
+    Kompleksiteti kohor: O(k).
+    Kompleksiteti hapesinor: O(k).
+    """
     if not is_valid(transfers, selected_indices):
         return 0.0
     return sum(transfers[index].weight for index in selected_indices)
