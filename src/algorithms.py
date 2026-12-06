@@ -6,7 +6,7 @@ Greedy dhe Local Search (2-swap) jane algoritmet tona per Matching I dhe II.
 
 from __future__ import annotations
 
-import random
+
 import time
 from pathlib import Path
 
