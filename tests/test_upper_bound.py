@@ -67,3 +67,26 @@ def test_small_random_cases_against_brute_force():
             for _ in range(7)
         ]
         assert upper_bound(transfers) + 1e-9 >= exact_optimum(transfers)
+
+def test_all_negative_weights():
+    transfers = [
+        Transfer(1, 1, 1, -5.0),
+        Transfer(2, 2, 2, -8.0),
+    ]
+    assert upper_bound(transfers) == 0.0
+
+
+def test_destination_conflict():
+    transfers = [
+        Transfer(1, 1, 1, 10.0),
+        Transfer(2, 2, 1, 15.0),
+    ]
+    assert upper_bound(transfers) == pytest.approx(15.0)
+
+
+def test_duplicate_transfers():
+    transfers = [
+        Transfer(1, 1, 1, 10.0),
+        Transfer(1, 1, 1, 10.0),
+    ]
+    assert upper_bound(transfers) == pytest.approx(10.0)
