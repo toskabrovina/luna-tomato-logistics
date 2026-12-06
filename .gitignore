@@ -1,15 +1,27 @@
+# Python cache
 __pycache__/
 *.pyc
-.venv/
 .pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Downloaded ESA resources
 data/
+official/
+
+# Generated results
 results/
-CONTEXT.md
+
+# Local configuration and secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
-!.env.example
-official/
-venv/
-.venv/
+
+# Local editor configuration and backups
+.cursor/
+CONTEXT.md
+*.bak
