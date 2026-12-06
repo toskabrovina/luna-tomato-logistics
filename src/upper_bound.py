@@ -24,7 +24,16 @@ DATASETS = {
 
 
 def upper_bound(transfers: list[Transfer]) -> float:
-    """Kufi mbi optimumin, O(n) kohe dhe O(numrit te nyjeve) memorie."""
+    """Llogarit kufirin e siperm mbi peshen optimale.
+
+    n = numri i transfereve.
+    v = numri i nyjeve te ndryshme E, L dhe D.
+
+    Kompleksiteti kohor: O(n).
+    Kompleksiteti hapesinor: O(v).
+
+    Kufiri nuk garanton se kjo peshe mund te arrihet.
+    """
     best_e: dict[int, float] = {}
     best_l: dict[int, float] = {}
     best_d: dict[int, float] = {}
@@ -37,6 +46,7 @@ def upper_bound(transfers: list[Transfer]) -> float:
         best_d[t.destination] = max(best_d.get(t.destination, 0.0), w)
 
     return min(sum(best_e.values()), sum(best_l.values()), sum(best_d.values()))
+
 
 
 def best_measured_score(problem_id: str) -> tuple[str, float] | None:
