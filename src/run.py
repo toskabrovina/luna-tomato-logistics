@@ -16,7 +16,13 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--budget", type=float, default=10.0, help="seconds per optimiser per problem")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--problems", nargs="*", default=PROBLEM_IDS, choices=PROBLEM_IDS)
+parser.add_argument(
+    "--problems",
+    nargs="+",
+    default=["matching-i", "matching-ii"],
+    choices=["matching-i", "matching-ii"],
+    help="Matching instances to benchmark. Advanced uses separate scripts.",
+)
     args = parser.parse_args(argv)
 
     instances = {}
