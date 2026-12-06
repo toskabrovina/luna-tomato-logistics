@@ -1,3 +1,9 @@
 [tool.pytest.ini_options]
+# Allow imports from the source directory and project root.
 pythonpath = ["src", "."]
+
+# Keep test discovery limited to the tests directory.
 testpaths = ["tests"]
+
+# Show additional information for skipped and failed tests.
+addopts = "-ra"
