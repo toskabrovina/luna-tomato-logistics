@@ -1,0 +1,7 @@
+instance,algorithm,seconds,peak_mb,evaluated,pruned,pruned_pct,fitness
+matching-i,random_search,10.0678,1.016,162,0,0.0,0
+matching-i,greedy,0.5925,6.529,1,0,0.0,-29791.692000000094
+matching-i,local_search,10.2036,7.474,664,0,0.0,-30102.554000000102
+matching-ii,random_search,10.1589,3.7,45,0,0.0,0
+matching-ii,greedy,2.0142,24.375,1,0,0.0,-63313.022000000055
+matching-ii,local_search,10.7898,27.226,40,0,0.0,-63406.19400000006

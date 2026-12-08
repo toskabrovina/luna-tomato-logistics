@@ -1,0 +1,12 @@
+{
+  "instance": "matching-ii",
+  "algorithm": "adaptive_lns",
+  "seed": 43,
+  "iterations": 100,
+  "initial_fitness": -64864.95000000007,
+  "fitness": -66913.51399999998,
+  "seconds": 709.2895355000073,
+  "peak_mb": 13.62541389465332,
+  "official_evaluations": 2,
+  "candidate_evaluations": 100
+}

@@ -1,0 +1,7 @@
+instance,algorithm,seconds,evaluated,value
+matching-i,random_search,0.060726,1,0.0
+matching-i,greedy,0.558325,1,-29791.692000000094
+matching-i,local_search,10.185518,664,-30102.554000000102
+matching-ii,random_search,0.227618,1,0.0
+matching-ii,greedy,1.930636,1,-63313.022000000055
+matching-ii,local_search,10.706809,40,-63406.19400000006
